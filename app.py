@@ -2526,6 +2526,15 @@ def build_loan(row):
     }
 
 
+def expected_emi(principal, yearly_rate, months):
+    """The EMI a bank would normally charge (standard formula), in paise."""
+    r = yearly_rate / 12 / 100
+    if r == 0:
+        return principal / months
+    growth = (1 + r) ** months
+    return principal * r * growth / (growth - 1)
+    
+    
 def parse_loan_form(form):
     """Read the add/edit loan form. Returns (values, error)."""
     values = {
@@ -2563,6 +2572,10 @@ def parse_loan_form(form):
         return values, "Please enter a valid start date."
     if values["emi_amount"] * values["tenure_months"] < values["principal"]:
         return values, "EMI x tenure is less than the loan amount. Please check the numbers."
+    expected = expected_emi(values["principal"], values["interest_rate"], values["tenure_months"])
+    if not (0.8 * expected <= values["emi_amount"] <= 1.2 * expected):
+        return values, (f"For this amount, rate and tenure, the EMI is usually about "
+                        f"₹{format_inr(int(round(expected)))}. Please check your EMI.")
 
     paid_raw = form.get("emis_paid", "").strip()
     if paid_raw:
