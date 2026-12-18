@@ -12,6 +12,36 @@ It runs on a free hosting plan, so it may be offline for short periods. Please u
 - Document vault protected by a PIN, with files encrypted on disk
 - Light and dark mode
 
+## Screenshots
+
+All screenshots use made-up data.
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard-top.png)
+
+![Spending charts](screenshots/dashboard-charts.png)
+
+![Bills and category comparison](screenshots/dashboard-bottom.png)
+
+![Dark mode](screenshots/dashboard-dark.png)
+
+### Financial Toolkit
+
+![Toolkit home](screenshots/toolkit.png)
+
+![Dream Planner](screenshots/dream-detail.png)
+
+![Loan Tracker](screenshots/loan-detail.png)
+
+### Document Vault
+
+![Vault PIN](screenshots/vault-pin-page.png)
+
+![Vault home](screenshots/vault-homepage.png)
+
+![Open document](screenshots/vault-open-document.png)
+
 ## Security notes
 - Money is stored in whole paise (integers), never floats
 - Every query is filtered by user and parameterised
